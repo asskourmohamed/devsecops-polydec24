@@ -1,7 +1,7 @@
 on: [push, workflow_dispatch]
 
 jobs:
-  build-and-test:
+  build-test:
     runs-on: ubuntu-latest
     steps:
       - name:  Checkout
