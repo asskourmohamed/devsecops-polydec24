@@ -14,7 +14,11 @@ jobs:
 
       - name:  Install
         run: npm install
+#exercise 3
+      - name: SCA
+        run: npm audit
 
+        
       - name:  Build
         run: npm run build
 
