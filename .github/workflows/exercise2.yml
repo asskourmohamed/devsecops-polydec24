@@ -1,24 +1,22 @@
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name:  Checkout repository
+      - name:  Checkout
         uses: actions/checkout@v4
 
-      - name:  Set up NodeJs
+      - name:  Setup
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name:  Install 
-        run: npm ci
+      - name:  Install
+        run: npm install
 
       - name:  Build
         run: npm run build
 
-      - name:  tests
+      - name:  Test
         run: npm test
