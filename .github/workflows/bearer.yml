@@ -1,21 +1,17 @@
-name: Bearer
-
-on:
-  push:
-    branches:
-      - main
+on: [push, workflow_dispatch]
 
 permissions:
   contents: read
 
 jobs:
-  rule_check:
+  sast:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name:  Checkout
+        uses: actions/checkout@v4
+
       - name: Bearer
         uses: bearer/bearer-action@v2
         with:
-          config-file: "/some/path/bearer.yml"
-          only-rule: "ruby_lang_cookies,ruby_lang_http_post_insecure_with_data"
-          skip-path: "users/*.go,users/admin.sql"
+          scanner: sast
+          severity: critical
